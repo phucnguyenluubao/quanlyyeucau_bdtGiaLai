@@ -1,0 +1,4 @@
+[build]
+  base = "yeu-cau-don-vi"
+  publish = "."
+  functions = "netlify/functions"
