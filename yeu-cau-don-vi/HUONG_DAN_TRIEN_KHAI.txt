@@ -1,0 +1,104 @@
+# HƯỚNG DẪN TRIỂN KHAI
+# Hệ thống Quản lý Yêu cầu Đơn vị – BĐT Gia Lai
+
+---
+
+## BƯỚC 1 — Tạo Google Sheets + Apps Script (Backend)
+
+1. Mở trình duyệt, truy cập: https://sheets.google.com
+2. Tạo Spreadsheet mới → đặt tên: "YeuCauDonVi_BDTGiaLai"
+3. Vào menu "Tiện ích mở rộng" → "Apps Script"
+4. Xóa toàn bộ code mẫu trong editor
+5. Dán toàn bộ nội dung file Code.gs vào → nhấn Ctrl+S để lưu
+6. Đặt tên dự án: "YeuCauDonVi_API"
+
+## BƯỚC 2 — Deploy Apps Script
+
+1. Trong Apps Script, nhấn nút "Deploy" (góc trên phải)
+2. Chọn "New deployment"
+3. Nhấn biểu tượng ⚙️ → chọn "Web app"
+4. Cấu hình:
+   - Description: "YeuCauDonVi v1"
+   - Execute as: "Me (email của bạn)"
+   - Who has access: "Anyone"
+5. Nhấn "Deploy"
+6. Cấp quyền khi được hỏi (nhấn "Authorize access" → chọn tài khoản Google → Allow)
+7. SAO CHÉP URL hiển thị — dạng:
+   https://script.google.com/macros/s/XXXXXXXXXXXX/exec
+
+## BƯỚC 3 — Cấu hình file index.html
+
+1. Mở file index.html bằng Notepad hoặc VS Code
+2. Tìm dòng:
+   const GAS_URL = 'PASTE_YOUR_GAS_URL_HERE';
+3. Thay 'PASTE_YOUR_GAS_URL_HERE' bằng URL vừa sao chép ở Bước 2, ví dụ:
+   const GAS_URL = 'https://script.google.com/macros/s/ABCXYZ.../exec';
+4. Lưu file
+
+## BƯỚC 4 — Upload lên Netlify (Hosting)
+
+### Cách 1 — Kéo thả (đơn giản nhất, không cần tài khoản GitHub):
+1. Truy cập: https://netlify.com
+2. Nhấn "Sign up" → đăng ký bằng email
+3. Sau khi đăng nhập, kéo THƯ MỤC "yeu-cau-don-vi"
+   (chứa file index.html) thả vào ô "Deploy manually"
+   ở trang chủ Netlify
+4. Netlify tự tạo URL dạng: https://random-name.netlify.app
+5. (Tùy chọn) Đổi tên URL: Site settings → Change site name
+   → đặt thành: bdtgialai-yeucau → URL sẽ là:
+   https://bdtgialai-yeucau.netlify.app
+
+### Cách 2 — Qua GitHub (nếu muốn cập nhật dễ sau này):
+1. Tạo tài khoản GitHub tại github.com
+2. Tạo repository mới tên "yeu-cau-don-vi"
+3. Upload file index.html vào repo
+4. Trên Netlify: "Import from Git" → kết nối GitHub → chọn repo
+
+---
+
+## CẤU HÌNH MẬT KHẨU (Sau khi triển khai thực tế)
+
+Trong file index.html, tìm đoạn:
+const PASS = {ptc:'PTC@2025', pkt:'PKT@2025', ...}
+
+Đổi mật khẩu theo ý muốn, mỗi đơn vị một mật khẩu riêng.
+
+Tài khoản mặc định:
+- ptc      → Phòng Tổ Chức       (admin) — Mật khẩu: PTC@2025
+- pkt      → Phòng Kế Toán                 — Mật khẩu: PKT@2025
+- pbcvt    → Phòng Bán Hàng & CVTB        — Mật khẩu: PBCVT@2025
+- pkty     → Phòng Kỹ Thuật               — Mật khẩu: PKTY@2025
+- bctt     → Bưu cục Trung tâm            — Mật khẩu: BCTT@2025
+- bcpk     → Bưu cục Pleiku               — Mật khẩu: BCPK@2025
+
+Để thêm đơn vị mới, thêm vào mảng ACCOUNTS và PASS trong index.html.
+
+---
+
+## XUẤT DỮ LIỆU RA EXCEL
+
+Cách 1 — Qua giao diện web (Phòng Tổ Chức):
+- Đăng nhập tài khoản PTC
+- Nhấn nút "📥 Xuất Excel" → tải file CSV (mở được bằng Excel)
+
+Cách 2 — Trực tiếp trên Google Sheets:
+- Mở file "YeuCauDonVi_BDTGiaLai" trên Drive
+- File > Download > Microsoft Excel (.xlsx)
+  HOẶC
+- File > Download > CSV (cho sheet hiện tại)
+
+---
+
+## LƯU Ý QUAN TRỌNG
+
+⚠️  Mỗi lần SỬA file index.html và upload lại Netlify,
+    cần kéo thả lại file vào trang Netlify (hoặc dùng GitHub).
+
+⚠️  Nếu Apps Script báo lỗi CORS: vào Deploy → Manage deployments
+    → tạo "New deployment" mới và cập nhật GAS_URL trong index.html.
+
+⚠️  Dữ liệu lưu trong Google Sheets của tài khoản Google người deploy.
+    Đảm bảo tài khoản này không bị xóa hoặc mất quyền truy cập.
+
+---
+Hỗ trợ kỹ thuật: Liên hệ bộ phận xử lý nội bộ BĐT Gia Lai
